@@ -3,7 +3,7 @@ DEPENDENDENT_DIRS = Image Util
 SOURCE = main1.cpp
 
 CFLAGS += -I. -I.. -std=c++20 -Wunused-result
-LFLAGS += -L. -lUtil -lImage -ljpeg
+LFLAGS += -L. -L/opt/homebrew/opt/jpeg/lib -lUtil -lImage -ljpeg
 
 CFLAGS_DEBUG = -DDEBUG -g3
 LFLAGS_DEBUG =

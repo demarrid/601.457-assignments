@@ -180,6 +180,9 @@ Image32 Image32::composite( const Image32& overlay ) const
 	return Image32();
 }
 
+// his static method takes in two images and a cross-disolving 
+// value in the range [0,1], and generates the specified blend of
+//  the two images.
 Image32 Image32::CrossDissolve( const Image32& source , const Image32& destination , double blendWeight )
 {
 	////////////////////////////
@@ -188,7 +191,17 @@ Image32 Image32::CrossDissolve( const Image32& source , const Image32& destinati
 	WARN( "method undefined" );
 	return Image32();
 }
-
+// This method uses a set of oriented line segment pairs 
+// to warp the current image. In order to implement
+//  this method you will most likely want to call 
+//  Image::OrientedLineSegmentPairs::getSourcePosition
+//   which returns the position of the source pixel 
+//   you want to sample at in order to compute the 
+//   color value at the target. (Assuming that you have
+// implemented Image::OrientedLineSegment::GetSourcePosition, 
+// the 
+// Image::OrientedLineSegmentPairs::getSourcePosition 
+// method should not need any implementation.)
 Image32 Image32::warp( const OrientedLineSegmentPairs& olsp ) const
 {
 	/////////////////////

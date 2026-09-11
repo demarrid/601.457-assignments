@@ -4,7 +4,7 @@ SOURCE = bmp.cpp image.cpp image.todo.cpp jpeg.cpp lineSegments.cpp lineSegments
 
 TARGET_LIB = lib$(TARGET).a
 
-CFLAGS += -I. -I.. -std=c++20 -Wunused-result
+CFLAGS += -I/opt/homebrew/opt/jpeg/include -I. -I.. -std=c++20 -Wunused-result
 
 CFLAGS_DEBUG = -DDEBUG -g3
 CFLAGS_RELEASE = -O3 -DRELEASE -funroll-loops -ffast-math -DNDEBUG
