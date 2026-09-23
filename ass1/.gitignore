@@ -1,0 +1,7 @@
+*.a
+*.o
+*.dll
+*.vcxproj
+*.sln
+*.zip
+*.bmp

@@ -1,9 +1,15 @@
 TARGET = Assignment1
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S),Darwin)
 DEPENDENDENT_DIRS = Image Util
+LFLAGS += -L. -L/opt/homebrew/opt/jpeg/lib -lUtil -lImage -ljpeg
+else
+DEPENDENDENT_DIRS = JPEG Image Util
+LFLAGS += -L. -lUtil -lImage -ljpeg
+endif
 SOURCE = main1.cpp
 
 CFLAGS += -I. -I.. -std=c++20 -Wunused-result
-LFLAGS += -L. -L/opt/homebrew/opt/jpeg/lib -lUtil -lImage -ljpeg
 
 CFLAGS_DEBUG = -DDEBUG -g3
 LFLAGS_DEBUG =

@@ -56,7 +56,7 @@ $(BIN_O)%.o: $(SRC)%.c
 	$(CC) -c -o $@ $(CFLAGS) -I$(INCLUDE) $<
 
 $(BIN_O)%.o: $(SRC)%.cpp
-	$(CXX) -c -o $@ $(CFLAGS) -I$(INCLUDE) $<
+	$(CC) -c -o $@ $(CFLAGS) -x c -I$(INCLUDE) $<
 	
 # DO NOT DELETE
 
