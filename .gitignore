@@ -1,0 +1,12 @@
+*.a
+*.o
+*.dll
+*.vcxproj
+*.sln
+*.zip
+*.bmp
+*.lib
+*.pdb
+*.tlog
+*.obj
+*.recipe
