@@ -1,0 +1,49 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,xcolor}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\definecolor{ink}{HTML}{203C62}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\begin{document}
+{\sffamily\bfseries\color{ink}601.457 \enspace / \enspace COMPUTER GRAPHICS \hfill FALL 2026}\par
+{\LARGE\sffamily\bfseries Assignment 4: Keyframe Animation}\par
+Demarri Dosunmu \quad JHED: \texttt{ddosunm1} \hfill Late days used: 0\par
+Windows x64, Visual Studio Community, MSVC v143, C++20, Release build
+
+\heading{Interpolating the keyframes}
+I treated the animation as a loop. For $n$ frames and normalized time $t$, the integer part of $nt$ selects the current frame and the fractional part gives the position within that interval. The last interval blends back to the first frame.
+
+\textbf{Linear.} I blended the two adjacent samples with weights $1-u$ and $u$, where $u$ is the fraction of the interval that has elapsed.
+
+\textbf{Catmull--Rom.} I used four consecutive frames. The curve passes through the middle two, and the outer frames determine the tangents at those endpoints.
+
+\textbf{Uniform cubic B-spline.} I used the same four frames with cubic B-spline weights. At a knot, the previous, current and next frames have weights $1/6$, $4/6$ and $1/6$, so the motion generally does not pass through the exact pose.
+
+\heading{Keeping the joints rigid}
+\textbf{Euler angles.} I reconstructed each rotation as $R_z R_y R_x$, so the $x$ rotation acts first. This matches the angle convention used by the starter code.
+
+\textbf{Closest rotation.} For a blended matrix $M=U\Sigma V^\mathsf{T}$, I removed the scale by using $UV^\mathsf{T}$. If that gave a reflection, I flipped the column of $U$ corresponding to the smallest singular value before multiplying.
+
+\textbf{Quaternions.} I normalized the blended quaternion before converting it to a rotation matrix. A near-zero quaternion falls back to the identity.
+
+\textbf{Skew-symmetric matrices.} I computed the matrix exponential using the Taylor series. Starting with $T_0=I$, I formed each term as $T_k=T_{k-1}M/k$ to avoid computing powers and factorials separately.
+
+\medskip
+\begin{minipage}[c]{0.245\linewidth}
+\centering\includegraphics[width=.96\linewidth]{matrix.jpg}\\[-1pt]
+{\small\sffamily Matrix blend}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.245\linewidth}
+\centering\includegraphics[width=.96\linewidth]{rotation.jpg}\\[-1pt]
+{\small\sffamily Closest rotation}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+\textbf{Same time, different leg lengths.} These are two renders of the supplied \texttt{act/test.ray} at 0.25 seconds, halfway between the first two poses. Both use linear interpolation. Direct blending gives each hip matrix a determinant of about 0.292. Projecting the blend back to a rotation restores a determinant of 1 and keeps the legs from shrinking.
+\end{minipage}
+
+\heading{Scope}
+The three submitted source files implement the seven methods above. I used a local GPU ray tracer for the comparison images. The viewer extension is separate from the submitted code. I did not implement motion compositing or create an original animation, and I am not entering the art contest.
+\end{document}
